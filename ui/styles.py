@@ -37,9 +37,16 @@ html, body, [class*="css"] {
     color: var(--vm-text);
 }
 
-.block-container {
-    padding-top: 1.25rem !important;
-    padding-bottom: 2.25rem !important;
+/* Blend Streamlit Cloud's fixed top toolbar with our warm light background */
+header[data-testid="stHeader"] {
+    background-color: rgba(244, 242, 238, 0.92) !important;
+    backdrop-filter: blur(6px);
+}
+
+.block-container,
+.stMainBlockContainer {
+    padding-top: 4.25rem !important;
+    padding-bottom: 2.5rem !important;
     max-width: 1380px;
 }
 
@@ -49,8 +56,9 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid var(--vm-border);
 }
 
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.2rem !important;
+section[data-testid="stSidebar"] .block-container,
+section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
+    padding-top: 2rem !important;
 }
 
 .vm-sidebar-brand {

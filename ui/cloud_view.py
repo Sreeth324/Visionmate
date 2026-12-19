@@ -178,7 +178,9 @@ def render_cloud_obstacle_view(shared_engine: DetectionEngine, *, key_prefix: st
         '<div class="vm-panel-title">Browser Camera &amp; Obstacle Detection (Web Mode)</div>'
     )
 
-    mode_col, conf_col, pause_col, clear_col = st.columns([1.65, 1.35, 0.9, 0.9])
+    mode_col, conf_col, pause_col, clear_col = st.columns(
+        [1.65, 1.35, 0.9, 0.9], vertical_alignment="center"
+    )
     with mode_col:
         cam_mode = st.radio(
             "Camera mode",
@@ -189,13 +191,12 @@ def render_cloud_obstacle_view(shared_engine: DetectionEngine, *, key_prefix: st
         )
     with conf_col:
         conf = st.slider(
-            "Confidence",
+            "Confidence threshold",
             0.15,
             0.85,
             float(shared_engine.config.confidence_threshold),
             step=0.05,
             key=f"{key_prefix}_conf",
-            label_visibility="collapsed",
         )
         if abs(conf - shared_engine.config.confidence_threshold) > 0.001:
             shared_engine.update_config(confidence_threshold=conf)
