@@ -1,0 +1,22 @@
+# VisionMate AI — Dual-Mode Dependencies (Local Windows + Public Cloud)
+# On Windows, install lightweight CPU PyTorch first if desired:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.37.0
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.3.0
+numpy>=1.26.0
+pillow>=10.0.0
+
+# OpenCV: standard on Windows local desktop, headless on Linux cloud servers
+opencv-python>=4.9.0; sys_platform == "win32"
+opencv-python-headless>=4.9.0; sys_platform != "win32"
+
+# Offline TTS for local Windows mode (cloud uses browser Web Speech API)
+pyttsx3>=2.90; sys_platform == "win32"
+
+# Browser-based live camera streaming for public website deployment
+streamlit-webrtc>=0.47.0
+av>=12.0.0
