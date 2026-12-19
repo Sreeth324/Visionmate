@@ -1,4 +1,4 @@
-"""Reusable accessible UI components for the VisionMate AI dashboard."""
+"""Reusable accessible UI components for the VisionAssist AI dashboard."""
 
 from __future__ import annotations
 
@@ -35,9 +35,9 @@ def render_live_frame(jpeg_b64: str) -> None:
         )
         return
     st.markdown(
-        f'<div class="vm-live-frame-wrap">'
-        f'<img class="vm-live-frame" src="data:image/jpeg;base64,{jpeg_b64}" '
-        f'alt="VisionMate AI live obstacle detection feed" />'
+        f'<div class="va-live-frame-wrap">'
+        f'<img class="va-live-frame" src="data:image/jpeg;base64,{jpeg_b64}" '
+        f'alt="VisionAssist AI live obstacle detection feed" />'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -45,10 +45,10 @@ def render_live_frame(jpeg_b64: str) -> None:
 
 def _proximity_badge_class(level: ProximityLevel) -> str:
     if level == ProximityLevel.CLOSE:
-        return "vm-badge-close"
+        return "va-badge-close"
     if level == ProximityLevel.MEDIUM:
-        return "vm-badge-medium"
-    return "vm-badge-far"
+        return "va-badge-medium"
+    return "va-badge-far"
 
 
 def render_header(
@@ -63,37 +63,37 @@ def render_header(
 ) -> None:
     """Render top header bar with brand identity and real-time status pills."""
     if has_error:
-        sys_class, sys_label = "vm-pill-error", "System Attention Needed"
+        sys_class, sys_label = "va-pill-error", "System Attention Needed"
     elif system_running and detection_paused:
-        sys_class, sys_label = "vm-pill-paused", "Detection Paused"
+        sys_class, sys_label = "va-pill-paused", "Detection Paused"
     elif system_running:
-        sys_class, sys_label = "vm-pill-online", "AI Active"
+        sys_class, sys_label = "va-pill-online", "AI Active"
     else:
-        sys_class, sys_label = "vm-pill-offline", "Standby"
+        sys_class, sys_label = "va-pill-offline", "Standby"
 
     if camera_connected:
-        cam_class = "vm-pill-online"
+        cam_class = "va-pill-online"
         cam_label = camera_status_text or "Camera Connected"
     elif has_error and "camera" in (camera_status_text or "").lower():
-        cam_class = "vm-pill-error"
+        cam_class = "va-pill-error"
         cam_label = camera_status_text or "Camera Error"
     else:
-        cam_class = "vm-pill-offline"
+        cam_class = "va-pill-offline"
         cam_label = camera_status_text or "Camera Disconnected"
 
     render_html(
         f"""
-        <div class="vm-header">
-        <div class="vm-brand-wrap">
-        <div class="vm-logo-mark">VM</div>
+        <div class="va-header">
+        <div class="va-brand-wrap">
+        <div class="va-logo-mark">VA</div>
         <div>
-        <div class="vm-brand-title">{html.escape(app_name)}</div>
-        <div class="vm-brand-sub">{html.escape(tagline)} &middot; Phase 1 Assistive Obstacle Detection</div>
+        <div class="va-brand-title">{html.escape(app_name)}</div>
+        <div class="va-brand-sub">{html.escape(tagline)} &middot; Phase 1 Assistive Obstacle Detection</div>
         </div>
         </div>
-        <div class="vm-status-group">
-        <span class="vm-pill {sys_class}"><span class="vm-dot"></span>{html.escape(sys_label)}</span>
-        <span class="vm-pill {cam_class}"><span class="vm-dot"></span>{html.escape(cam_label)}</span>
+        <div class="va-status-group">
+        <span class="va-pill {sys_class}"><span class="va-dot"></span>{html.escape(sys_label)}</span>
+        <span class="va-pill {cam_class}"><span class="va-dot"></span>{html.escape(cam_label)}</span>
         </div>
         </div>
         """
@@ -101,12 +101,12 @@ def render_header(
 
 
 def render_metric_card(label: str, value: str, subtext: str = "") -> None:
-    sub_html = f'<div class="vm-metric-sub">{html.escape(subtext)}</div>' if subtext else ""
+    sub_html = f'<div class="va-metric-sub">{html.escape(subtext)}</div>' if subtext else ""
     render_html(
         f"""
-        <div class="vm-metric-card">
-        <div class="vm-metric-label">{html.escape(label)}</div>
-        <div class="vm-metric-value">{html.escape(value)}</div>
+        <div class="va-metric-card">
+        <div class="va-metric-label">{html.escape(label)}</div>
+        <div class="va-metric-value">{html.escape(value)}</div>
         {sub_html}
         </div>
         """
@@ -118,24 +118,24 @@ def render_zone_distribution(zone_counts: dict[str, int]) -> None:
     cards_html = []
     for zone in (PositionZone.LEFT.value, PositionZone.CENTRE.value, PositionZone.RIGHT.value):
         count = int(zone_counts.get(zone, 0))
-        active_cls = "vm-zone-box-active" if count > 0 else ""
+        active_cls = "va-zone-box-active" if count > 0 else ""
         cards_html.append(
-            f'<div class="vm-zone-box {active_cls}">'
-            f'<div class="vm-zone-name">{zone}</div>'
-            f'<div class="vm-zone-count">{count}</div>'
+            f'<div class="va-zone-box {active_cls}">'
+            f'<div class="va-zone-name">{zone}</div>'
+            f'<div class="va-zone-count">{count}</div>'
             f'</div>'
         )
-    render_html(f'<div class="vm-zone-grid">{"".join(cards_html)}</div>')
+    render_html(f'<div class="va-zone-grid">{"".join(cards_html)}</div>')
 
 
 def render_latest_detection_card(latest: Optional[AnalyzedObject]) -> None:
     if latest is None:
         render_html(
             """
-            <div class="vm-metric-card">
-            <div class="vm-metric-label">Latest detection</div>
-            <div class="vm-metric-value" style="font-size:1.12rem;color:#646d77;font-weight:500;">No objects yet</div>
-            <div class="vm-metric-sub">Start the camera to begin live analysis</div>
+            <div class="va-metric-card">
+            <div class="va-metric-label">Latest detection</div>
+            <div class="va-metric-value" style="font-size:1.12rem;color:#646d77;font-weight:500;">No objects yet</div>
+            <div class="va-metric-sub">Start the camera to begin live analysis</div>
             </div>
             """
         )
@@ -145,11 +145,11 @@ def render_latest_detection_card(latest: Optional[AnalyzedObject]) -> None:
     label_line = f"{latest.label.upper()} - {latest.zone.value}"
     render_html(
         f"""
-        <div class="vm-metric-card">
-        <div class="vm-metric-label">Latest Detection</div>
-        <div class="vm-metric-value" style="font-size:1.22rem;">{html.escape(label_line)}</div>
-        <div class="vm-metric-sub" style="margin-top:0.35rem;">
-        <span class="vm-badge {badge_cls}">{html.escape(latest.proximity.value)} (approx.)</span>
+        <div class="va-metric-card">
+        <div class="va-metric-label">Latest Detection</div>
+        <div class="va-metric-value" style="font-size:1.22rem;">{html.escape(label_line)}</div>
+        <div class="va-metric-sub" style="margin-top:0.35rem;">
+        <span class="va-badge {badge_cls}">{html.escape(latest.proximity.value)} (approx.)</span>
         &nbsp;&middot;&nbsp;Confidence {int(round(latest.confidence * 100))}%
         </div>
         </div>
@@ -167,13 +167,13 @@ def render_voice_status_box(
     error: str = "",
 ) -> None:
     if not available:
-        pill_cls, pill_text = "vm-pill-error", "TTS Unavailable"
+        pill_cls, pill_text = "va-pill-error", "TTS Unavailable"
     elif not enabled:
-        pill_cls, pill_text = "vm-pill-offline", "Voice Disabled"
+        pill_cls, pill_text = "va-pill-offline", "Voice Disabled"
     elif speaking:
-        pill_cls, pill_text = "vm-pill-online", "Speaking..."
+        pill_cls, pill_text = "va-pill-online", "Speaking..."
     else:
-        pill_cls, pill_text = "vm-pill-online", "Voice Enabled"
+        pill_cls, pill_text = "va-pill-online", "Voice Enabled"
 
     spoken_text = (
         html.escape(last_announcement)
@@ -181,25 +181,25 @@ def render_voice_status_box(
         else "No spoken announcements yet."
     )
     time_html = (
-        f'<div class="vm-metric-sub">Last announced at {html.escape(last_time_str)}</div>'
+        f'<div class="va-metric-sub">Last announced at {html.escape(last_time_str)}</div>'
         if last_time_str
-        else '<div class="vm-metric-sub">Uses temporal confirmation and cooldown to avoid repetition.</div>'
+        else '<div class="va-metric-sub">Uses temporal confirmation and cooldown to avoid repetition.</div>'
     )
     err_html = (
-        f'<div class="vm-metric-sub" style="color:#b24840;margin-top:0.35rem;">{html.escape(error)}</div>'
+        f'<div class="va-metric-sub" style="color:#b24840;margin-top:0.35rem;">{html.escape(error)}</div>'
         if error
         else ""
     )
     render_html(
         f"""
-        <div class="vm-panel">
+        <div class="va-panel">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.45rem;">
-        <div class="vm-panel-title" style="margin:0;">Voice Assistant</div>
-        <span class="vm-pill {pill_cls}" style="padding:0.22rem 0.62rem;font-size:0.74rem;">
-        <span class="vm-dot"></span>{html.escape(pill_text)}
+        <div class="va-panel-title" style="margin:0;">Voice Assistant</div>
+        <span class="va-pill {pill_cls}" style="padding:0.22rem 0.62rem;font-size:0.74rem;">
+        <span class="va-dot"></span>{html.escape(pill_text)}
         </span>
         </div>
-        <div class="vm-speech-box">&ldquo;{spoken_text}&rdquo;</div>
+        <div class="va-speech-box">&ldquo;{spoken_text}&rdquo;</div>
         {time_html}
         {err_html}
         </div>
@@ -211,7 +211,7 @@ def render_history_list(events: list[DetectionEvent], max_items: int = 12) -> No
     if not events:
         render_html(
             """
-            <div class="vm-panel" style="color:#646d77;font-size:0.92rem;text-align:center;padding:1.35rem;">
+            <div class="va-panel" style="color:#646d77;font-size:0.92rem;text-align:center;padding:1.35rem;">
             Confirmed detections will appear here once objects stay visible across a few frames.
             </div>
             """
@@ -223,14 +223,14 @@ def render_history_list(events: list[DetectionEvent], max_items: int = 12) -> No
         badge_cls = _proximity_badge_class(event.proximity)
         spoken_label = "Spoken" if event.announced else "Logged"
         rows.append(
-            f'<div class="vm-history-row">'
-            f'<div class="vm-history-main">'
+            f'<div class="va-history-row">'
+            f'<div class="va-history-main">'
             f'<span>{html.escape(event.label)}</span>'
-            f'<span class="vm-badge vm-badge-zone">{html.escape(event.zone.value)}</span>'
-            f'<span class="vm-badge {badge_cls}">{html.escape(event.proximity.value)}</span>'
+            f'<span class="va-badge va-badge-zone">{html.escape(event.zone.value)}</span>'
+            f'<span class="va-badge {badge_cls}">{html.escape(event.proximity.value)}</span>'
             f'<span style="color:#646d77;font-size:0.78rem;">{int(round(event.confidence * 100))}% &middot; {spoken_label}</span>'
             f'</div>'
-            f'<div class="vm-history-time">{html.escape(event.formatted_time())}</div>'
+            f'<div class="va-history-time">{html.escape(event.formatted_time())}</div>'
             f'</div>'
         )
     render_html("".join(rows))
@@ -249,12 +249,12 @@ def render_active_objects_grid(objects: list[AnalyzedObject]) -> None:
     for obj in objects[:12]:
         badge_cls = _proximity_badge_class(obj.proximity)
         rows.append(
-            f'<div class="vm-history-row">'
-            f'<div class="vm-history-main">'
+            f'<div class="va-history-row">'
+            f'<div class="va-history-main">'
             f'<span>{html.escape(obj.label)} &ndash; {html.escape(obj.zone.value)}</span>'
-            f'<span class="vm-badge {badge_cls}">{html.escape(obj.proximity.value)} (approx.)</span>'
+            f'<span class="va-badge {badge_cls}">{html.escape(obj.proximity.value)} (approx.)</span>'
             f'</div>'
-            f'<div class="vm-history-time">{int(round(obj.confidence * 100))}%</div>'
+            f'<div class="va-history-time">{int(round(obj.confidence * 100))}%</div>'
             f'</div>'
         )
     render_html("".join(rows))
@@ -263,7 +263,7 @@ def render_active_objects_grid(objects: list[AnalyzedObject]) -> None:
 def render_camera_placeholder(title: str, subtitle: str) -> None:
     render_html(
         f"""
-        <div class="vm-cam-placeholder">
+        <div class="va-cam-placeholder">
         <div style="font-size:1.9rem;color:#3b6e8c;">&#9675;</div>
         <h3>{html.escape(title)}</h3>
         <p>{html.escape(subtitle)}</p>
@@ -275,7 +275,7 @@ def render_camera_placeholder(title: str, subtitle: str) -> None:
 def render_safety_disclaimer() -> None:
     render_html(
         """
-        <div class="vm-disclaimer">
+        <div class="va-disclaimer">
         <strong>Assistive Prototype Notice:</strong> Proximity labels are <strong>visual approximations</strong>
         derived from 2D bounding-box geometry, not physical distance measurements. Pretrained COCO models
         do not reliably detect stairs, holes, drop-offs, glass doors, or all hazards, and this system

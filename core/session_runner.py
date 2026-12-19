@@ -1,6 +1,6 @@
 """Single-loop session orchestrator coordinating CameraManager and active module.
 
-Guarantees that VisionMate AI never runs two competing camera-processing loops
+Guarantees that VisionAssist AI never runs two competing camera-processing loops
 simultaneously, making switching between Phase 1 (Obstacle Detection) and future
 Phase 2 (Hand Gesture Recognition) safe and seamless.
 """
@@ -130,7 +130,7 @@ class SessionRunner:
             self._stop_event.clear()
             self._worker = threading.Thread(
                 target=self._process_loop,
-                name=f"VisionMate-Loop-{module_id}",
+                name=f"VisionAssist-Loop-{module_id}",
                 daemon=True,
             )
             self._worker.start()

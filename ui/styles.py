@@ -1,40 +1,40 @@
-"""Simple, calm, humane light theme for VisionMate AI."""
+"""Simple, calm, humane light theme for VisionAssist AI."""
 
 from __future__ import annotations
 
-VISIONMATE_CSS = """
+VISIONASSIST_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --vm-bg: #f4f2ee;
-    --vm-surface: #ffffff;
-    --vm-surface-soft: #f0ede7;
-    --vm-border: #e2ddd4;
-    --vm-text: #2b3036;
-    --vm-muted: #646d77;
-    --vm-accent: #3b6e8c;
-    --vm-accent-hover: #2f5a74;
-    --vm-accent-soft: #eaf1f5;
-    --vm-success: #2e7d5b;
-    --vm-success-soft: #eaf4ef;
-    --vm-warning: #9c651b;
-    --vm-warning-soft: #faf2e4;
-    --vm-danger: #b24840;
-    --vm-danger-soft: #f9eceb;
-    --vm-future: #5f5882;
-    --vm-future-soft: #f0eff6;
-    --vm-shadow: 0 1px 3px rgba(43, 48, 54, 0.05);
+    --va-bg: #f4f2ee;
+    --va-surface: #ffffff;
+    --va-surface-soft: #f0ede7;
+    --va-border: #e2ddd4;
+    --va-text: #2b3036;
+    --va-muted: #646d77;
+    --va-accent: #3b6e8c;
+    --va-accent-hover: #2f5a74;
+    --va-accent-soft: #eaf1f5;
+    --va-success: #2e7d5b;
+    --va-success-soft: #eaf4ef;
+    --va-warning: #9c651b;
+    --va-warning-soft: #faf2e4;
+    --va-danger: #b24840;
+    --va-danger-soft: #f9eceb;
+    --va-future: #5f5882;
+    --va-future-soft: #f0eff6;
+    --va-shadow: 0 1px 3px rgba(43, 48, 54, 0.05);
 }
 
 html, body, [class*="css"] {
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--vm-text);
+    color: var(--va-text);
 }
 
 .stApp {
-    background-color: var(--vm-bg);
-    color: var(--vm-text);
+    background-color: var(--va-bg);
+    color: var(--va-text);
 }
 
 /* Blend Streamlit Cloud's fixed top toolbar with our warm light background */
@@ -53,7 +53,7 @@ header[data-testid="stHeader"] {
 /* Sidebar */
 section[data-testid="stSidebar"] {
     background-color: #ece9e2 !important;
-    border-right: 1px solid var(--vm-border);
+    border-right: 1px solid var(--va-border);
 }
 
 section[data-testid="stSidebar"] .block-container,
@@ -61,88 +61,88 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     padding-top: 2rem !important;
 }
 
-.vm-sidebar-brand {
+.va-sidebar-brand {
     padding: 0.9rem 1rem;
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 12px;
     margin-bottom: 1rem;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-sidebar-title {
+.va-sidebar-title {
     font-size: 1.12rem;
     font-weight: 700;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin: 0;
     letter-spacing: -0.01em;
 }
 
-.vm-sidebar-tagline {
+.va-sidebar-tagline {
     font-size: 0.82rem;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     margin: 0.18rem 0 0 0;
     font-weight: 400;
 }
 
 /* Header bar */
-.vm-header {
+.va-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: 1rem 1.25rem;
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 14px;
     margin-bottom: 1.1rem;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-brand-wrap {
+.va-brand-wrap {
     display: flex;
     align-items: center;
     gap: 0.85rem;
 }
 
-.vm-logo-mark {
+.va-logo-mark {
     width: 40px;
     height: 40px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--vm-accent-soft);
-    color: var(--vm-accent);
+    background-color: var(--va-accent-soft);
+    color: var(--va-accent);
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.02em;
 }
 
-.vm-brand-title {
+.va-brand-title {
     font-size: 1.32rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.2;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin: 0;
 }
 
-.vm-brand-sub {
+.va-brand-sub {
     font-size: 0.87rem;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     margin: 0.12rem 0 0 0;
 }
 
-.vm-status-group {
+.va-status-group {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
 }
 
-.vm-pill {
+.va-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.42rem;
@@ -153,31 +153,31 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     border: 1px solid transparent;
 }
 
-.vm-pill-online {
-    background-color: var(--vm-success-soft);
-    color: var(--vm-success);
+.va-pill-online {
+    background-color: var(--va-success-soft);
+    color: var(--va-success);
     border-color: #cde3d7;
 }
 
-.vm-pill-paused {
-    background-color: var(--vm-warning-soft);
-    color: var(--vm-warning);
+.va-pill-paused {
+    background-color: var(--va-warning-soft);
+    color: var(--va-warning);
     border-color: #ebd7b3;
 }
 
-.vm-pill-offline {
-    background-color: var(--vm-surface-soft);
-    color: var(--vm-muted);
-    border-color: var(--vm-border);
+.va-pill-offline {
+    background-color: var(--va-surface-soft);
+    color: var(--va-muted);
+    border-color: var(--va-border);
 }
 
-.vm-pill-error {
-    background-color: var(--vm-danger-soft);
-    color: var(--vm-danger);
+.va-pill-error {
+    background-color: var(--va-danger-soft);
+    color: var(--va-danger);
     border-color: #e8c7c4;
 }
 
-.vm-dot {
+.va-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -186,97 +186,97 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
 }
 
 /* Panels & Cards */
-.vm-panel {
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+.va-panel {
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 14px;
     padding: 1rem 1.15rem;
     margin-bottom: 0.9rem;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-panel-title {
+.va-panel-title {
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     letter-spacing: 0.02em;
     margin: 0 0 0.65rem 0;
 }
 
-.vm-metric-card {
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+.va-metric-card {
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 12px;
     padding: 0.82rem 0.95rem;
     margin-bottom: 0.65rem;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-metric-label {
+.va-metric-label {
     font-size: 0.78rem;
     font-weight: 500;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     margin: 0;
 }
 
-.vm-metric-value {
+.va-metric-value {
     font-size: 1.55rem;
     font-weight: 700;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin: 0.16rem 0 0 0;
     line-height: 1.25;
 }
 
-.vm-metric-sub {
+.va-metric-sub {
     font-size: 0.80rem;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     margin: 0.18rem 0 0 0;
 }
 
 /* Zone distribution boxes */
-.vm-zone-grid {
+.va-zone-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.55rem;
     margin: 0.5rem 0 0.8rem 0;
 }
 
-.vm-zone-box {
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+.va-zone-box {
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 12px;
     padding: 0.65rem 0.5rem;
     text-align: center;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-zone-box-active {
-    background-color: var(--vm-accent-soft);
+.va-zone-box-active {
+    background-color: var(--va-accent-soft);
     border-color: #b7d0df;
 }
 
-.vm-zone-name {
+.va-zone-name {
     font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.06em;
-    color: var(--vm-muted);
+    color: var(--va-muted);
 }
 
-.vm-zone-box-active .vm-zone-name {
-    color: var(--vm-accent);
+.va-zone-box-active .va-zone-name {
+    color: var(--va-accent);
 }
 
-.vm-zone-count {
+.va-zone-count {
     font-size: 1.48rem;
     font-weight: 700;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin-top: 0.1rem;
 }
 
 /* Camera viewport & placeholder */
-.vm-live-frame-wrap {
+.va-live-frame-wrap {
     background-color: #e6e2da;
-    border: 1px solid var(--vm-border);
+    border: 1px solid var(--va-border);
     border-radius: 14px;
     overflow: hidden;
     width: 100%;
@@ -284,18 +284,18 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-live-frame {
+.va-live-frame {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
 }
 
-.vm-cam-placeholder {
-    background-color: var(--vm-surface);
+.va-cam-placeholder {
+    background-color: var(--va-surface);
     border: 1px dashed #ccc5b8;
     border-radius: 14px;
     min-height: 360px;
@@ -307,45 +307,45 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     padding: 2rem;
 }
 
-.vm-cam-placeholder h3 {
+.va-cam-placeholder h3 {
     font-size: 1.18rem;
     font-weight: 600;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin: 0.5rem 0 0.3rem 0;
 }
 
-.vm-cam-placeholder p {
+.va-cam-placeholder p {
     font-size: 0.93rem;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     max-width: 440px;
     margin: 0;
     line-height: 1.55;
 }
 
 /* History & active object rows */
-.vm-history-row {
+.va-history-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.65rem 0.85rem;
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 10px;
     margin-bottom: 0.45rem;
     font-size: 0.90rem;
 }
 
-.vm-history-main {
+.va-history-main {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.48rem;
     font-weight: 500;
-    color: var(--vm-text);
+    color: var(--va-text);
 }
 
-.vm-badge {
+.va-badge {
     display: inline-block;
     padding: 0.16rem 0.52rem;
     border-radius: 999px;
@@ -353,52 +353,52 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     font-weight: 600;
 }
 
-.vm-badge-zone {
-    background-color: var(--vm-accent-soft);
-    color: var(--vm-accent);
+.va-badge-zone {
+    background-color: var(--va-accent-soft);
+    color: var(--va-accent);
 }
 
-.vm-badge-close {
-    background-color: var(--vm-danger-soft);
-    color: var(--vm-danger);
+.va-badge-close {
+    background-color: var(--va-danger-soft);
+    color: var(--va-danger);
 }
 
-.vm-badge-medium {
-    background-color: var(--vm-warning-soft);
-    color: var(--vm-warning);
+.va-badge-medium {
+    background-color: var(--va-warning-soft);
+    color: var(--va-warning);
 }
 
-.vm-badge-far {
-    background-color: var(--vm-surface-soft);
-    color: var(--vm-muted);
+.va-badge-far {
+    background-color: var(--va-surface-soft);
+    color: var(--va-muted);
 }
 
-.vm-badge-soon {
-    background-color: var(--vm-future-soft);
-    color: var(--vm-future);
+.va-badge-soon {
+    background-color: var(--va-future-soft);
+    color: var(--va-future);
 }
 
-.vm-history-time {
+.va-history-time {
     font-size: 0.80rem;
-    color: var(--vm-muted);
+    color: var(--va-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
 /* Voice speech bubble */
-.vm-speech-box {
-    background-color: var(--vm-surface-soft);
-    border-left: 3px solid var(--vm-accent);
+.va-speech-box {
+    background-color: var(--va-surface-soft);
+    border-left: 3px solid var(--va-accent);
     border-radius: 8px;
     padding: 0.72rem 0.9rem;
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--vm-text);
+    color: var(--va-text);
     margin: 0.5rem 0;
 }
 
-.vm-disclaimer {
-    background-color: var(--vm-warning-soft);
+.va-disclaimer {
+    background-color: var(--va-warning-soft);
     border: 1px solid #e9d9bd;
     border-radius: 10px;
     padding: 0.72rem 0.95rem;
@@ -409,24 +409,24 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
 }
 
 /* Feature cards for Roadmap / About */
-.vm-feature-card {
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+.va-feature-card {
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 14px;
     padding: 1.15rem 1.25rem;
     height: 100%;
     margin-bottom: 0.9rem;
-    box-shadow: var(--vm-shadow);
+    box-shadow: var(--va-shadow);
 }
 
-.vm-feature-card h4 {
-    color: var(--vm-text);
+.va-feature-card h4 {
+    color: var(--va-text);
     font-size: 1.02rem;
     font-weight: 600;
     margin: 0 0 0.45rem 0;
 }
 
-.vm-feature-card p, .vm-feature-card li {
+.va-feature-card p, .va-feature-card li {
     color: #49525c;
     font-size: 0.92rem;
     line-height: 1.58;
@@ -438,27 +438,27 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {
     font-weight: 500 !important;
     min-height: 2.6rem !important;
     border: 1px solid #d4cec3 !important;
-    background-color: var(--vm-surface) !important;
-    color: var(--vm-text) !important;
-    box-shadow: var(--vm-shadow) !important;
+    background-color: var(--va-surface) !important;
+    color: var(--va-text) !important;
+    box-shadow: var(--va-shadow) !important;
     transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .stButton > button:hover {
-    background-color: var(--vm-surface-soft) !important;
+    background-color: var(--va-surface-soft) !important;
     border-color: #b7b0a2 !important;
 }
 
 .stButton > button[kind="primary"] {
-    background-color: var(--vm-accent) !important;
-    border-color: var(--vm-accent) !important;
+    background-color: var(--va-accent) !important;
+    border-color: var(--va-accent) !important;
     color: #ffffff !important;
     font-weight: 600 !important;
 }
 
 .stButton > button[kind="primary"]:hover {
-    background-color: var(--vm-accent-hover) !important;
-    border-color: var(--vm-accent-hover) !important;
+    background-color: var(--va-accent-hover) !important;
+    border-color: var(--va-accent-hover) !important;
 }
 
 .stButton > button:disabled,
@@ -476,7 +476,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {
     border-radius: 9px;
     margin-bottom: 0.18rem;
     font-weight: 500;
-    color: var(--vm-text);
+    color: var(--va-text);
 }
 
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
@@ -485,8 +485,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
 
 /* Soft expander styling */
 div[data-testid="stExpander"] {
-    background-color: var(--vm-surface);
-    border: 1px solid var(--vm-border);
+    background-color: var(--va-surface);
+    border: 1px solid var(--va-border);
     border-radius: 12px;
 }
 

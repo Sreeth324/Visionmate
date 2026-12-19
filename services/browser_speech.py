@@ -25,10 +25,10 @@ def speak_in_browser(
         return
 
     if event_id:
-        last_id = st.session_state.get("_vm_last_browser_event_id", "")
+        last_id = st.session_state.get("_va_last_browser_event_id", "")
         if event_id == last_id:
             return
-        st.session_state["_vm_last_browser_event_id"] = event_id
+        st.session_state["_va_last_browser_event_id"] = event_id
 
     # Map WPM (110..240) to Web Speech API rate (~0.75..1.45)
     speech_rate = max(0.6, min(1.6, round(float(rate_wpm) / 165.0, 2)))

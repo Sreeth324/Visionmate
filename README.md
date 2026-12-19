@@ -1,10 +1,10 @@
-# VISIONMATE AI
+# VISIONASSIST AI
 
 **Tagline:** *See Beyond Limitations.*
 
 **Phase 1 — Real-Time AI Obstacle Detection for Visually Impaired Individuals**
 
-VisionMate AI is a modular, locally hosted assistive technology application built with Python, Streamlit, OpenCV, Ultralytics YOLO11n, and offline `pyttsx3` text-to-speech. It uses your Windows laptop webcam as a simulated outward-facing smart-glasses camera to detect everyday objects, classify their horizontal position (`LEFT | CENTRE | RIGHT`), approximate relative visual proximity, and deliver calm, non-repetitive spoken alerts.
+VisionAssist AI is a modular, locally hosted assistive technology application built with Python, Streamlit, OpenCV, Ultralytics YOLO11n, and offline `pyttsx3` text-to-speech. It uses your Windows laptop webcam as a simulated outward-facing smart-glasses camera to detect everyday objects, classify their horizontal position (`LEFT | CENTRE | RIGHT`), approximate relative visual proximity, and deliver calm, non-repetitive spoken alerts.
 
 ---
 
@@ -22,7 +22,7 @@ VisionMate AI is a modular, locally hosted assistive technology application buil
   - High-contrast dark charcoal theme with cyan accents and clear typography.
   - Start / Stop Camera and Pause / Resume Detection controls.
   - Live detection count, LEFT / CENTRE / RIGHT distribution, latest detection, approx. FPS, voice panel, and chronological confirmed detection history.
-  - Multi-section sidebar: *Dashboard*, *Obstacle Detection (Active)*, *Gesture to Speech (Coming Soon)*, *Settings*, *About VisionMate*.
+  - Multi-section sidebar: *Dashboard*, *Obstacle Detection (Active)*, *Gesture to Speech (Coming Soon)*, *Settings*, *About VisionAssist*.
 - **Phase 2 Ready Architecture**:
   - Reusable `CameraManager` and independent `VoiceAssistant`.
   - Abstract `AssistiveModule` contract and `ModuleRegistry`.
@@ -33,7 +33,7 @@ VisionMate AI is a modular, locally hosted assistive technology application buil
 ## Project Structure
 
 ```text
-VisionMate/
+VisionAssist/
 ├── app.py                              # Streamlit entry point & singleton service wiring
 ├── config/
 │   └── settings.py                     # Centralized settings (camera, YOLO, proximity, events, voice)
@@ -61,7 +61,7 @@ VisionMate/
 │   └── dashboard.py                    # Navigation & views
 ├── models/                             # Stores yolo11n.pt (auto-downloaded)
 ├── tests/
-│   └── test_visionmate.py              # Automated unit & integration tests
+│   └── test_visionassist.py              # Automated unit & integration tests
 ├── requirements.txt
 └── README.md
 ```
@@ -105,7 +105,7 @@ You can switch to another compatible Ultralytics nano model (e.g., `yolov8n.pt`)
 
 ---
 
-## Running VisionMate AI
+## Running VisionAssist AI
 
 ```powershell
 streamlit run app.py
@@ -123,7 +123,7 @@ The dashboard opens locally in your browser (typically `http://localhost:8501`).
 ## Running Tests
 
 ```powershell
-python -m pytest tests/test_visionmate.py -v
+python -m pytest tests/test_visionassist.py -v
 ```
 
 *(or with standard unittest: `python -m unittest discover -s tests -v`)*
@@ -132,7 +132,7 @@ python -m pytest tests/test_visionmate.py -v
 
 ## Supported Objects & Limitations
 
-VisionMate AI initially supports the pretrained COCO dataset classes detected by YOLO11n, including **person, bicycle, car, motorcycle, bus, truck, chair, sofa (couch), dining table, bench, suitcase, backpack, potted plant, dog, cat**, and others.
+VisionAssist AI initially supports the pretrained COCO dataset classes detected by YOLO11n, including **person, bicycle, car, motorcycle, bus, truck, chair, sofa (couch), dining table, bench, suitcase, backpack, potted plant, dog, cat**, and others.
 
 **Important Safety Limitations:**
 - Pretrained COCO models **do not** reliably detect stairs, holes, drop-offs, curbs, glass doors, or hanging obstacles.

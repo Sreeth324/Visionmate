@@ -1,4 +1,4 @@
-# VisionMate AI — Dual-Mode Dependencies (Local Windows + Public Cloud)
+# VisionAssist AI — Dual-Mode Dependencies (Local Windows + Public Cloud)
 # On Windows, install lightweight CPU PyTorch first if desired:
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 --extra-index-url https://download.pytorch.org/whl/cpu

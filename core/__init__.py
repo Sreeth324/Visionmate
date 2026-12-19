@@ -1,4 +1,4 @@
-"""Core infrastructure for VisionMate AI."""
+"""Core infrastructure for VisionAssist AI."""
 
 from core.base_module import AssistiveModule, ModuleRegistry
 from core.camera_manager import CameraManager

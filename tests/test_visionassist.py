@@ -1,4 +1,4 @@
-"""Automated verification tests for VisionMate AI core, services, and modules."""
+"""Automated verification tests for VisionAssist AI core, services, and modules."""
 
 from __future__ import annotations
 

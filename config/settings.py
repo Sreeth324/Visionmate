@@ -1,4 +1,4 @@
-"""Centralized application configuration for VisionMate AI."""
+"""Centralized application configuration for VisionAssist AI."""
 
 from __future__ import annotations
 
@@ -85,9 +85,9 @@ class VoiceConfig:
 
 @dataclass
 class AppSettings:
-    """Top-level settings container for VisionMate AI."""
+    """Top-level settings container for VisionAssist AI."""
 
-    app_name: str = "VISIONMATE AI"
+    app_name: str = "VISIONASSIST AI"
     tagline: str = "See Beyond Limitations."
     phase: str = "Phase 1"
     version: str = "1.0.0"

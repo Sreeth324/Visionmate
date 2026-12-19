@@ -1,4 +1,4 @@
-"""Streamlit dashboard UI package for VisionMate AI."""
+"""Streamlit dashboard UI package for VisionAssist AI."""
 
 from ui.dashboard import render_app
 

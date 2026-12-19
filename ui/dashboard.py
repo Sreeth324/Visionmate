@@ -1,4 +1,4 @@
-"""Main Streamlit dashboard layout, navigation, and views for VisionMate AI."""
+"""Main Streamlit dashboard layout, navigation, and views for VisionAssist AI."""
 
 from __future__ import annotations
 
@@ -29,13 +29,13 @@ from ui.components import (
     render_voice_status_box,
     render_zone_distribution,
 )
-from ui.styles import VISIONMATE_CSS
+from ui.styles import VISIONASSIST_CSS
 
 NAV_DASHBOARD = "Dashboard"
 NAV_OBSTACLE = "Obstacle Detection  •  Active"
 NAV_GESTURE = "Gesture to Speech  •  Coming Soon"
 NAV_SETTINGS = "Settings"
-NAV_ABOUT = "About VisionMate"
+NAV_ABOUT = "About VisionAssist"
 
 NAV_ITEMS = [
     NAV_DASHBOARD,
@@ -65,20 +65,20 @@ def _render_sidebar(ctx: AppContext) -> str:
     with st.sidebar:
         render_html(
             f"""
-            <div class="vm-sidebar-brand">
-            <div class="vm-sidebar-title">{ctx.settings.app_name}</div>
-            <div class="vm-sidebar-tagline">{ctx.settings.tagline}</div>
+            <div class="va-sidebar-brand">
+            <div class="va-sidebar-title">{ctx.settings.app_name}</div>
+            <div class="va-sidebar-tagline">{ctx.settings.tagline}</div>
             </div>
             """
         )
 
         st.markdown("##### Navigation")
         selected = st.radio(
-            "Navigate VisionMate AI",
+            "Navigate VisionAssist AI",
             options=NAV_ITEMS,
             index=0,
             label_visibility="collapsed",
-            key="vm_nav_selection",
+            key="va_nav_selection",
         )
 
         st.markdown("---")
@@ -87,13 +87,13 @@ def _render_sidebar(ctx: AppContext) -> str:
             if desc.available:
                 st.markdown(
                     f"**{desc.short_label}** &nbsp; "
-                    f'<span class="vm-badge vm-badge-zone">{desc.status_badge}</span>',
+                    f'<span class="va-badge va-badge-zone">{desc.status_badge}</span>',
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
                     f'<span style="color:#646d77;">{desc.short_label}</span> &nbsp; '
-                    f'<span class="vm-badge vm-badge-soon">{desc.status_badge}</span>',
+                    f'<span class="va-badge va-badge-soon">{desc.status_badge}</span>',
                     unsafe_allow_html=True,
                 )
 
@@ -135,9 +135,9 @@ def _render_camera_controls(ctx: AppContext, key_prefix: str) -> None:
             with st.spinner("Starting webcam and loading YOLO11n model..."):
                 ok, msg = ctx.session.start("obstacle_detection")
             if ok:
-                st.session_state["vm_flash"] = ("success", msg)
+                st.session_state["va_flash"] = ("success", msg)
             else:
-                st.session_state["vm_flash"] = ("error", msg)
+                st.session_state["va_flash"] = ("error", msg)
             st.rerun()
 
     with c2:
@@ -148,7 +148,7 @@ def _render_camera_controls(ctx: AppContext, key_prefix: str) -> None:
             use_container_width=True,
         ):
             ctx.session.stop()
-            st.session_state["vm_flash"] = ("info", "Camera stopped and released.")
+            st.session_state["va_flash"] = ("info", "Camera stopped and released.")
             st.rerun()
 
     with c3:
@@ -176,7 +176,7 @@ def _render_camera_controls(ctx: AppContext, key_prefix: str) -> None:
 
 
 def _show_flash_message() -> None:
-    flash = st.session_state.pop("vm_flash", None)
+    flash = st.session_state.pop("va_flash", None)
     if not flash:
         return
     level, message = flash
@@ -193,7 +193,7 @@ def _show_flash_message() -> None:
 def _render_dashboard_view(ctx: AppContext) -> None:
     _show_flash_message()
 
-    render_html('<div class="vm-panel-title">Live Camera &amp; Obstacle Detection Controls</div>')
+    render_html('<div class="va-panel-title">Live Camera &amp; Obstacle Detection Controls</div>')
     _render_camera_controls(ctx, key_prefix="dash")
 
     refresh_interval = 0.3 if ctx.session.is_running else None
@@ -232,7 +232,7 @@ def _render_dashboard_view(ctx: AppContext) -> None:
             render_safety_disclaimer()
 
         with info_col:
-            st.markdown('<div class="vm-panel-title">Detection Information</div>', unsafe_allow_html=True)
+            st.markdown('<div class="va-panel-title">Detection Information</div>', unsafe_allow_html=True)
             m1, m2 = st.columns(2)
             with m1:
                 render_metric_card("Total Detected", str(total_objects), "Current frame")
@@ -260,10 +260,10 @@ def _render_dashboard_view(ctx: AppContext) -> None:
         st.markdown("---")
         hist_col, active_col = st.columns([1.25, 1.0], gap="large")
         with hist_col:
-            st.markdown('<div class="vm-panel-title">Recent Detection History (Confirmed)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="va-panel-title">Recent Detection History (Confirmed)</div>', unsafe_allow_html=True)
             render_history_list(ctx.obstacle_module.get_history(), max_items=10)
         with active_col:
-            st.markdown('<div class="vm-panel-title">Currently Visible Objects</div>', unsafe_allow_html=True)
+            st.markdown('<div class="va-panel-title">Currently Visible Objects</div>', unsafe_allow_html=True)
             objs = telemetry.objects if telemetry is not None else []
             render_active_objects_grid(objs)
 
@@ -375,9 +375,9 @@ def _render_obstacle_view(ctx: AppContext) -> None:
         with right_col:
             zone_counts = telemetry.zone_counts if telemetry else {"LEFT": 0, "CENTRE": 0, "RIGHT": 0}
             render_zone_distribution(zone_counts)
-            st.markdown('<div class="vm-panel-title">Live Objects (OBJECT – ZONE)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="va-panel-title">Live Objects (OBJECT – ZONE)</div>', unsafe_allow_html=True)
             render_active_objects_grid(telemetry.objects if telemetry else [])
-            st.markdown('<div class="vm-panel-title" style="margin-top:0.8rem;">Confirmed Events</div>', unsafe_allow_html=True)
+            st.markdown('<div class="va-panel-title" style="margin-top:0.8rem;">Confirmed Events</div>', unsafe_allow_html=True)
             render_history_list(ctx.obstacle_module.get_history(), max_items=8)
 
     _live_obstacle_fragment()
@@ -387,11 +387,11 @@ def _render_obstacle_view(ctx: AppContext) -> None:
 def _render_gesture_coming_soon(ctx: AppContext) -> None:
     render_html(
         """
-        <div class="vm-panel" style="background-color:#f6f5fa;border-color:#dcd8ea;">
-        <span class="vm-badge vm-badge-soon">Phase 2 &middot; Coming soon</span>
+        <div class="va-panel" style="background-color:#f6f5fa;border-color:#dcd8ea;">
+        <span class="va-badge va-badge-soon">Phase 2 &middot; Coming soon</span>
         <h2 style="margin:0.6rem 0 0.35rem 0;color:#2b3036;font-size:1.38rem;">Hand Gesture Recognition to Text and Speech</h2>
         <p style="color:#49525c;font-size:0.96rem;max-width:780px;line-height:1.6;margin:0;">
-        This module is planned for Phase 2 and intentionally inactive right now. VisionMate AI already keeps
+        This module is planned for Phase 2 and intentionally inactive right now. VisionAssist AI already keeps
         the camera, voice assistant, and processing loop separate so it can be added without rewriting Phase 1.
         </p>
         </div>
@@ -402,7 +402,7 @@ def _render_gesture_coming_soon(ctx: AppContext) -> None:
     with c1:
         render_html(
             """
-            <div class="vm-feature-card">
+            <div class="va-feature-card">
             <h4>Planned Phase 2 Pipeline</h4>
             <ul>
             <li><strong>MediaPipe Hands</strong> landmark extraction (21 hand keypoints).</li>
@@ -416,7 +416,7 @@ def _render_gesture_coming_soon(ctx: AppContext) -> None:
     with c2:
         render_html(
             """
-            <div class="vm-feature-card">
+            <div class="va-feature-card">
             <h4>Already Prepared in Phase 1</h4>
             <ul>
             <li>Reusable <code>CameraManager</code> shared across modules.</li>
@@ -652,7 +652,7 @@ def _render_settings_view(ctx: AppContext) -> None:
         )
 
         if st.button("Speak Test Announcement", type="primary"):
-            test_text = "VisionMate AI voice assistant is active. Person detected on your left."
+            test_text = "VisionAssist AI voice assistant is active. Person detected on your left."
             if ctx.cloud_mode:
                 import time
                 from services.browser_speech import speak_in_browser
@@ -686,11 +686,11 @@ def _render_settings_view(ctx: AppContext) -> None:
 def _render_about_view(ctx: AppContext) -> None:
     render_html(
         f"""
-        <div class="vm-panel">
+        <div class="va-panel">
         <h2 style="margin:0 0 0.2rem 0;color:#2b3036;font-size:1.38rem;">{ctx.settings.app_name}</h2>
         <p style="color:#3b6e8c;font-weight:500;margin:0 0 0.65rem 0;">{ctx.settings.tagline}</p>
         <p style="color:#49525c;line-height:1.65;margin:0;">
-        VisionMate AI is a calm, modular assistive prototype designed to help visually impaired
+        VisionAssist AI is a calm, modular assistive prototype designed to help visually impaired
         individuals stay aware of everyday surroundings using lightweight computer vision and clear
         offline spoken feedback. Your laptop webcam simulates an outward-facing smart-glasses camera.
         </p>
@@ -702,7 +702,7 @@ def _render_about_view(ctx: AppContext) -> None:
     with a1:
         render_html(
             """
-            <div class="vm-feature-card">
+            <div class="va-feature-card">
             <h4>Phase 1 Capabilities</h4>
             <ul>
             <li>Real-time YOLO11n object detection (CPU-compatible).</li>
@@ -718,7 +718,7 @@ def _render_about_view(ctx: AppContext) -> None:
     with a2:
         render_html(
             """
-            <div class="vm-feature-card">
+            <div class="va-feature-card">
             <h4>Modular Architecture</h4>
             <ul>
             <li><code>core/camera_manager.py</code> &mdash; Reusable capture thread.</li>
@@ -743,8 +743,8 @@ def _render_about_view(ctx: AppContext) -> None:
 
 
 def render_app(ctx: AppContext) -> None:
-    """Render complete VisionMate AI Streamlit interface."""
-    st.markdown(VISIONMATE_CSS, unsafe_allow_html=True)
+    """Render complete VisionAssist AI Streamlit interface."""
+    st.markdown(VISIONASSIST_CSS, unsafe_allow_html=True)
     selected_page = _render_sidebar(ctx)
 
     snap = ctx.session.get_snapshot()

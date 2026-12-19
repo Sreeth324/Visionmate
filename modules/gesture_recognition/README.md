@@ -2,7 +2,7 @@
 
 > **Status:** Planned (Coming Soon) — Not implemented in Phase 1.
 
-VisionMate AI has been architected so that **Hand Gesture Recognition to Text and Speech** can be added as an independent module in Phase 2 **without rewriting** the camera manager, voice assistant, session runner, or Streamlit dashboard.
+VisionAssist AI has been architected so that **Hand Gesture Recognition to Text and Speech** can be added as an independent module in Phase 2 **without rewriting** the camera manager, voice assistant, session runner, or Streamlit dashboard.
 
 ---
 

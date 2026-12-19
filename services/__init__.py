@@ -1,4 +1,4 @@
-"""Reusable application services for VisionMate AI."""
+"""Reusable application services for VisionAssist AI."""
 
 from services.notification_manager import NotificationManager
 from services.voice_assistant import SpeechRequest, VoiceAssistant

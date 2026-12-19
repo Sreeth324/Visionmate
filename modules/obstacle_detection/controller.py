@@ -28,7 +28,7 @@ from modules.obstacle_detection.settings import ObstacleDetectionSettings
 from services.notification_manager import NotificationManager
 
 
-# Calm, human-friendly BGR color palette matching VisionMate's light UI
+# Calm, human-friendly BGR color palette matching VisionAssist's light UI
 _COLOR_FAR = (166, 128, 82)       # Muted slate blue (#5280A6)
 _COLOR_MEDIUM = (78, 158, 212)    # Warm ochre (#D49E4E)
 _COLOR_CLOSE = (78, 88, 194)      # Muted terracotta (#C2584E)

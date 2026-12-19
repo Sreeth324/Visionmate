@@ -1,4 +1,4 @@
-"""Shared data models for VisionMate AI core pipeline and modules."""
+"""Shared data models for VisionAssist AI core pipeline and modules."""
 
 from __future__ import annotations
 

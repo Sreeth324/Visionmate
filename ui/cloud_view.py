@@ -1,6 +1,6 @@
 """Browser-based live camera & snapshot views for public website deployment.
 
-Allows anyone opening the deployed VisionMate AI URL from a laptop or phone to:
+Allows anyone opening the deployed VisionAssist AI URL from a laptop or phone to:
 - Stream their own webcam live via WebRTC, or use Snapshot Mode behind strict firewalls.
 - Run real YOLO11n detection + LEFT / CENTRE / RIGHT analysis + proximity approximation.
 - Hear spoken obstacle warnings directly through their browser's Web Speech API.
@@ -56,7 +56,7 @@ class _WebRTCState:
 
 def _get_session_cloud_module(shared_engine: DetectionEngine) -> tuple[ObstacleDetectionModule, VoiceAssistant, _WebRTCState]:
     """Create one lightweight per-visitor module sharing the single cached YOLO model."""
-    if "_vm_cloud_bundle" not in st.session_state:
+    if "_va_cloud_bundle" not in st.session_state:
         from config.settings import EventConfig, ProximityConfig, VoiceConfig
 
         voice = VoiceAssistant(VoiceConfig(enabled=True), enable_local_tts=False)
@@ -70,8 +70,8 @@ def _get_session_cloud_module(shared_engine: DetectionEngine) -> tuple[ObstacleD
             settings=ObstacleDetectionSettings(),
         )
         state = _WebRTCState()
-        st.session_state["_vm_cloud_bundle"] = (module, voice, state)
-    return st.session_state["_vm_cloud_bundle"]
+        st.session_state["_va_cloud_bundle"] = (module, voice, state)
+    return st.session_state["_va_cloud_bundle"]
 
 
 def _render_cloud_voice_controls(voice: VoiceAssistant, key_prefix: str) -> None:
@@ -87,7 +87,7 @@ def _render_cloud_voice_controls(voice: VoiceAssistant, key_prefix: str) -> None
                 voice.update_config(enabled=enabled)
             if st.button("Test Voice", key=f"{key_prefix}_cv_test", use_container_width=True):
                 speak_in_browser(
-                    "VisionMate AI browser voice is ready.",
+                    "VisionAssist AI browser voice is ready.",
                     rate_wpm=int(voice.config.rate),
                     volume=float(voice.config.volume),
                     event_id=f"test_{time.monotonic_ns()}",
@@ -137,7 +137,7 @@ def _render_telemetry_sidebar(
     inference_ms = telemetry.inference_ms if telemetry is not None else 0.0
     latest_det = telemetry.latest_detection if telemetry is not None else None
 
-    render_html('<div class="vm-panel-title">Detection Information</div>')
+    render_html('<div class="va-panel-title">Detection Information</div>')
     m1, m2 = st.columns(2)
     with m1:
         render_metric_card("Total Detected", str(total_objects), "Current frame")
@@ -175,7 +175,7 @@ def render_cloud_obstacle_view(shared_engine: DetectionEngine, *, key_prefix: st
         return
 
     render_html(
-        '<div class="vm-panel-title">Browser Camera &amp; Obstacle Detection (Web Mode)</div>'
+        '<div class="va-panel-title">Browser Camera &amp; Obstacle Detection (Web Mode)</div>'
     )
 
     mode_col, conf_col, pause_col, clear_col = st.columns(
@@ -284,7 +284,7 @@ def _render_webrtc_mode(
     main_col, info_col = st.columns([1.85, 1.05], gap="large")
     with main_col:
         ctx_webrtc = webrtc_streamer(
-            key=f"vm_webrtc_{key_prefix}",
+            key=f"va_webrtc_{key_prefix}",
             mode=WebRtcMode.SENDRECV,
             rtc_configuration=rtc_config,
             media_stream_constraints={"video": True, "audio": False},
@@ -321,10 +321,10 @@ def _render_webrtc_mode(
         st.markdown("---")
         h_col, a_col = st.columns([1.25, 1.0], gap="large")
         with h_col:
-            render_html('<div class="vm-panel-title">Recent Detection History (Confirmed)</div>')
+            render_html('<div class="va-panel-title">Recent Detection History (Confirmed)</div>')
             render_history_list(module.get_history(), max_items=10)
         with a_col:
-            render_html('<div class="vm-panel-title">Currently Visible Objects</div>')
+            render_html('<div class="va-panel-title">Currently Visible Objects</div>')
             render_active_objects_grid(tel.objects if tel else [])
 
     _cloud_telemetry_fragment()
@@ -389,8 +389,8 @@ def _render_snapshot_mode(
     st.markdown("---")
     h_col, a_col = st.columns([1.25, 1.0], gap="large")
     with h_col:
-        render_html('<div class="vm-panel-title">Recent Detection History</div>')
+        render_html('<div class="va-panel-title">Recent Detection History</div>')
         render_history_list(module.get_history(), max_items=10)
     with a_col:
-        render_html('<div class="vm-panel-title">Detected Objects in Photo</div>')
+        render_html('<div class="va-panel-title">Detected Objects in Photo</div>')
         render_active_objects_grid(telemetry.objects if telemetry else [])

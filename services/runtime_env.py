@@ -12,9 +12,9 @@ def get_runtime_mode() -> str:
     Defaults to 'cloud' when running on Streamlit Community Cloud or non-Windows
     hosts where local OpenCV capture + SAPI5 pyttsx3 are unavailable.
     Override explicitly via environment variable:
-        VISIONMATE_MODE=cloud   or   VISIONMATE_MODE=local
+        VISIONASSIST_MODE=cloud   or   VISIONASSIST_MODE=local
     """
-    override = os.environ.get("VISIONMATE_MODE", "").strip().lower()
+    override = os.environ.get("VISIONASSIST_MODE", "").strip().lower()
     if override in {"cloud", "browser", "web"}:
         return "cloud"
     if override in {"local", "desktop"}:
@@ -42,5 +42,5 @@ def get_runtime_mode() -> str:
 
 
 def is_cloud_mode() -> bool:
-    """Return True when VisionMate should use browser camera & Web Speech API."""
+    """Return True when VisionAssist should use browser camera & Web Speech API."""
     return get_runtime_mode() == "cloud"

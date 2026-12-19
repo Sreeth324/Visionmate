@@ -1,4 +1,4 @@
-"""Reusable, thread-safe webcam capture manager for VisionMate AI.
+"""Reusable, thread-safe webcam capture manager for VisionAssist AI.
 
 Designed to be shared across independent AI modules (Obstacle Detection in
 Phase 1, Hand Gesture Recognition in Phase 2, and future assistive modes).
@@ -214,7 +214,7 @@ class CameraManager:
             self._stop_event.clear()
             self._thread = threading.Thread(
                 target=self._capture_loop,
-                name="VisionMate-CameraThread",
+                name="VisionAssist-CameraThread",
                 daemon=True,
             )
             self._thread.start()

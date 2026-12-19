@@ -1,8 +1,8 @@
-# Deploying VisionMate AI to a Public Website (Free)
+# Deploying VisionAssist AI to a Public Website (Free)
 
-You can deploy **VisionMate AI** for free on **Streamlit Community Cloud** so anyone can open your submission link from a laptop or phone—no localhost or IDE required!
+You can deploy **VisionAssist AI** for free on **Streamlit Community Cloud** so anyone can open your submission link from a laptop or phone—no localhost or IDE required!
 
-When deployed online, VisionMate AI automatically switches to **Web / Browser Mode**:
+When deployed online, VisionAssist AI automatically switches to **Web / Browser Mode**:
 - Uses the visitor's own webcam via **WebRTC** (with a **Snapshot Mode** fallback for restricted Wi-Fi networks).
 - Speaks obstacle alerts through the visitor's own browser speakers via the **Web Speech API**.
 - Runs the same **YOLO11n** detection, `LEFT | CENTRE | RIGHT` zone analysis, and visual proximity approximation.
@@ -13,15 +13,15 @@ When run locally on Windows (`streamlit run app.py`), it continues using native 
 
 ## Step 1 — Push Project to GitHub
 
-1. Create a new public (or private) repository on [GitHub](https://github.com/new) named `visionmate-ai`.
-2. In PowerShell inside `f:\visionmate`, run:
+1. Create a new public (or private) repository on [GitHub](https://github.com/new) named `visionassist-ai`.
+2. In PowerShell inside `f:\visionassist`, run:
 
 ```powershell
 git init
 git add .
-git commit -m "Initial commit: VisionMate AI Phase 1 (Local + Cloud)"
+git commit -m "Initial commit: VisionAssist AI Phase 1 (Local + Cloud)"
 git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/visionmate-ai.git
+git remote add origin https://github.com/<YOUR_USERNAME>/visionassist-ai.git
 git push -u origin main
 ```
 
@@ -34,7 +34,7 @@ git push -u origin main
 1. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
 2. Click **Create app** (or **New app**).
 3. Select:
-   - **Repository:** `<YOUR_USERNAME>/visionmate-ai`
+   - **Repository:** `<YOUR_USERNAME>/visionassist-ai`
    - **Branch:** `main`
    - **Main file path:** `app.py`
 4. Open **Advanced settings** and choose **Python 3.12** (recommended for fastest installs on cloud servers).
@@ -49,7 +49,7 @@ Wait ~2–4 minutes for the first build to install dependencies and download `yo
 Once deployed, you will get a permanent public URL like:
 
 ```text
-https://visionmate-ai.streamlit.app
+https://visionassist-ai.streamlit.app
 ```
 
 Anyone opening that link can:
@@ -64,13 +64,13 @@ Anyone opening that link can:
 Before pushing to GitHub, you can preview the exact browser Web Mode on your Windows laptop:
 
 ```powershell
-$env:VISIONMATE_MODE = "cloud"
+$env:VISIONASSIST_MODE = "cloud"
 streamlit run app.py
 ```
 
 Reset back to native local Windows mode anytime with:
 
 ```powershell
-Remove-Item Env:VISIONMATE_MODE
+Remove-Item Env:VISIONASSIST_MODE
 streamlit run app.py
 ```

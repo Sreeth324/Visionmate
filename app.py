@@ -1,4 +1,4 @@
-"""VisionMate AI — Phase 1 Entry Point.
+"""VisionAssist AI — Phase 1 Entry Point.
 
 Run locally with:
     streamlit run app.py
@@ -98,7 +98,7 @@ def get_app_context() -> AppContext:
 
 def main() -> None:
     st.set_page_config(
-        page_title="VISIONMATE AI — Real-Time Obstacle Detection",
+        page_title="VISIONASSIST AI — Real-Time Obstacle Detection",
         page_icon="🎯",
         layout="wide",
         initial_sidebar_state="expanded",

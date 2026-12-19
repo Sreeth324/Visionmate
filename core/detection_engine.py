@@ -69,7 +69,7 @@ class DetectionEngine:
         except ImportError as exc:
             msg = (
                 "Ultralytics is not installed. Run `pip install ultralytics` "
-                "inside your VisionMate virtual environment."
+                "inside your VisionAssist virtual environment."
             )
             with self._lock:
                 self._last_error = msg

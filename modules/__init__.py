@@ -1,2 +1,2 @@
-"""Feature modules for VisionMate AI."""
+"""Feature modules for VisionAssist AI."""
 

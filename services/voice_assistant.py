@@ -1,6 +1,6 @@
 """Independent offline text-to-speech service powered by pyttsx3.
 
-Designed to be shared across VisionMate AI modules:
+Designed to be shared across VisionAssist AI modules:
 - Phase 1: Obstacle Detection announcements.
 - Phase 2: Hand Gesture-to-Speech output.
 
@@ -185,7 +185,7 @@ class VoiceAssistant:
             finally:
                 self._uninit_com(com_init)
 
-        t = threading.Thread(target=_discover, name="VisionMate-TTSProbe", daemon=True)
+        t = threading.Thread(target=_discover, name="VisionAssist-TTSProbe", daemon=True)
         t.start()
         t.join(timeout=3.0)
 
@@ -195,7 +195,7 @@ class VoiceAssistant:
         self._stop_event.clear()
         self._worker = threading.Thread(
             target=self._worker_loop,
-            name="VisionMate-VoiceWorker",
+            name="VisionAssist-VoiceWorker",
             daemon=True,
         )
         self._worker.start()
@@ -364,7 +364,7 @@ class VoiceAssistant:
         )
         return True
 
-    def test_speak(self, text: str = "VisionMate AI voice assistant is ready.") -> bool:
+    def test_speak(self, text: str = "VisionAssist AI voice assistant is ready.") -> bool:
         """Speak a manual test phrase, bypassing cooldowns."""
         return self.speak(
             text,

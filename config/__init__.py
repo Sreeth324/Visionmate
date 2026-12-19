@@ -1,4 +1,4 @@
-"""Configuration package for VisionMate AI."""
+"""Configuration package for VisionAssist AI."""
 
 from config.settings import (
     DEFAULT_MODEL_NAME,

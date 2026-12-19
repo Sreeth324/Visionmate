@@ -1,4 +1,4 @@
-"""Common interface and registry for VisionMate AI assistive modules.
+"""Common interface and registry for VisionAssist AI assistive modules.
 
 This abstraction allows Phase 1 (Obstacle Detection) and future phases
 (e.g., Phase 2 Hand Gesture Recognition to Text and Speech) to plug into
@@ -18,7 +18,7 @@ from core.models import ModuleDescriptor, ModuleFrameResult
 
 
 class AssistiveModule(ABC):
-    """Abstract base class implemented by every VisionMate AI mode."""
+    """Abstract base class implemented by every VisionAssist AI mode."""
 
     @property
     @abstractmethod
